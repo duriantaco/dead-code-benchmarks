@@ -1,0 +1,349 @@
+{
+  "version": 1,
+  "id": "tqdm",
+  "description": "Manual dead-code benchmark candidate case for tqdm/tqdm on a pinned commit. This case scores one validated dead helper and several concrete alive symbols, while excluding a deprecated public classmethod whose external use cannot be ruled out.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "tqdm/tqdm",
+    "repo_url": "https://github.com/tqdm/tqdm",
+    "commit": "75bdb6c379bcfc6c592b6342dc791a092b5d6ae0",
+    "license": "MPL-2.0 AND MIT",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_curated_candidate_case",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. The scored set was manually curated on this commit, and externally reachable ambiguities were excluded rather than overclaimed."
+  },
+  "labels": [
+    {
+      "symbol_id": "tqdm/contrib/__init__.py::builtin_iterable",
+      "path": "tqdm/contrib/__init__.py",
+      "kind": "function",
+      "name": "builtin_iterable",
+      "start_line": 43,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "tqdm/contrib/__init__.py",
+          "start_line": 13,
+          "end_line": 47,
+          "explanation": "Repo-wide search over tqdm, tests, examples, and README found only the definition. The contrib module __all__ exports tenumerate, tzip, and tmap but not builtin_iterable on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/tests_tqdm.py",
+          "explanation": "Removing builtin_iterable from a disposable copy preserved the selected sync pytest slice and the focused runtime smoke script. The sync slice still passed 5 tests and the runtime smoke still returned runtime-smoke-ok.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Single manual audit pass: no in-repo use found, helper not exported, and deletion validation passed."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "deprecated_helper"
+      ],
+      "notes": "Kept in the scored dead set because no internal use survived the pinned-commit audit and the symbol is explicitly described as a no-effect deprecated helper."
+    },
+    {
+      "symbol_id": "tqdm/contrib/__init__.py::DummyTqdmFile",
+      "path": "tqdm/contrib/__init__.py",
+      "kind": "class",
+      "name": "DummyTqdmFile",
+      "start_line": 16,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/tests_tqdm.py",
+          "start_line": 1679,
+          "end_line": 1709,
+          "explanation": "The pinned test suite redirects stdout and stderr through DummyTqdmFile and asserts that the redirected output is preserved while tqdm progresses.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/contrib/__init__.py",
+          "explanation": "The focused runtime smoke script instantiated DummyTqdmFile on the pinned tree, wrote a newline-terminated string through it, and observed the redirected content in the wrapped buffer.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime smoke both confirmed liveness."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "redirection"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/contrib/logging.py::logging_redirect_tqdm",
+      "path": "tqdm/contrib/logging.py",
+      "kind": "function",
+      "name": "logging_redirect_tqdm",
+      "start_line": 47,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "tqdm/contrib/logging.py",
+          "start_line": 124,
+          "end_line": 125,
+          "explanation": "tqdm_logging_redirect delegates into logging_redirect_tqdm on the pinned commit, so it is an internal live dependency even before counting direct tests.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/tests_contrib_logging.py",
+          "start_line": 91,
+          "end_line": 96,
+          "explanation": "The pinned tests enter logging_redirect_tqdm and assert that the temporary tqdm handler is installed and then removed.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/contrib/logging.py",
+          "explanation": "The focused runtime smoke script entered logging_redirect_tqdm with a temporary logger and successfully emitted a redirected log message on the pinned tree.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Internal delegation, direct tests, and runtime smoke all confirm liveness."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "context_manager"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/contrib/logging.py::tqdm_logging_redirect",
+      "path": "tqdm/contrib/logging.py",
+      "kind": "function",
+      "name": "tqdm_logging_redirect",
+      "start_line": 100,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/tests_contrib_logging.py",
+          "start_line": 128,
+          "end_line": 144,
+          "explanation": "The pinned tests enter tqdm_logging_redirect, inspect the temporary logging handler wiring, and update the returned progress bar.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/contrib/logging.py",
+          "explanation": "The focused runtime smoke script entered tqdm_logging_redirect on the pinned tree and successfully updated the returned progress bar while the temporary logger remained usable.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime smoke confirm liveness."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "context_manager"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/asyncio.py::tqdm_asyncio.gather",
+      "path": "tqdm/asyncio.py",
+      "kind": "method",
+      "name": "gather",
+      "start_line": 71,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/tests_asyncio.py",
+          "start_line": 127,
+          "end_line": 133,
+          "explanation": "The pinned asyncio test suite awaits gather(*map(double, range(30))) and asserts on both progress output and the doubled result list.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/asyncio.py",
+          "explanation": "The focused runtime smoke script awaited tqdm_asyncio.gather() on the pinned tree and verified the returned values [0, 2, 4, 6, 8].",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Pinned test coverage exists and the async runtime path was exercised directly."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "asyncio"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/std.py::tqdm.set_postfix_str",
+      "path": "tqdm/std.py",
+      "kind": "method",
+      "name": "set_postfix_str",
+      "start_line": 1433,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/tests_tqdm.py",
+          "start_line": 1647,
+          "end_line": 1657,
+          "explanation": "The pinned tests call set_postfix_str twice and assert that only the refreshed postfix value remains in the rendered output.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/std.py",
+          "explanation": "The focused runtime smoke script called set_postfix_str('audit', refresh=False) on a tqdm instance and observed the postfix string in the captured output buffer.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime smoke confirm liveness."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "ui_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/std.py::tqdm.wrapattr",
+      "path": "tqdm/std.py",
+      "kind": "method",
+      "name": "wrapattr",
+      "start_line": 1502,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/tests_tqdm.py",
+          "start_line": 1821,
+          "end_line": 1839,
+          "explanation": "The pinned tests call tqdm.wrapattr twice, once with bytes=True and once with bytes=False, and assert on both wrapped output and progress rendering.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "tqdm/std.py",
+          "explanation": "The focused runtime smoke script wrapped a StringIO writer with tqdm.wrapattr() on the pinned tree and verified that the written payload was preserved.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime smoke confirm liveness."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "io_wrapper"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tqdm/std.py::tqdm.create_th_lock",
+      "path": "tqdm/std.py",
+      "kind": "method",
+      "name": "create_th_lock",
+      "start_line": 126,
+      "label": "uncertain_external",
+      "scored": false,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "tqdm/std.py",
+          "start_line": 126,
+          "end_line": 128,
+          "explanation": "Repo-wide search over tqdm, tests, examples, and README found only the definition on the pinned commit and no internal call sites.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "tqdm/__init__.py",
+          "start_line": 6,
+          "end_line": 17,
+          "explanation": "The public top-level package exports the tqdm class, which makes the deprecated create_th_lock classmethod externally reachable even though there is no in-repo evidence of use.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "uncertain_external",
+          "date": "2026-04-09",
+          "notes": "No internal use found, but the exported tqdm class keeps this deprecated classmethod externally reachable."
+        }
+      ],
+      "tags": [
+        "public_test_case",
+        "manual_gold",
+        "deprecated_public_api"
+      ],
+      "notes": "Excluded from scoring to avoid turning an exported deprecated classmethod into a speculative dead-code label."
+    }
+  ]
+}

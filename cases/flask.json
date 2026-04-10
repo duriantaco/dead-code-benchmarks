@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "id": "flask",
+  "description": "Manual dead-code benchmark candidate case for pallets/flask on a pinned commit. This case keeps one internal helper scored dead and emphasizes conservative handling of dynamic framework entrypoints and pytest autouse fixtures.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "pallets/flask",
+    "repo_url": "https://github.com/pallets/flask",
+    "commit": "2ac89889f4cc330eabd50f295dcef02828522c69",
+    "license": "BSD-3-Clause",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_curated_candidate_case",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. Ambiguous, typing-oriented, or weak candidates were dropped during manual audit."
+  },
+  "labels": [
+    {
+      "symbol_id": "src/flask/cli.py::_path_is_ancestor",
+      "path": "src/flask/cli.py",
+      "kind": "function",
+      "name": "_path_is_ancestor",
+      "start_line": 691,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/flask/cli.py",
+          "start_line": 691,
+          "end_line": 695,
+          "explanation": "Repo-wide search over src/ and tests/ found only the definition and no call site, import, or read on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_instance_config.py",
+          "start_line": 8,
+          "end_line": 18,
+          "explanation": "Removing this helper from a disposable copy preserved the selected pytest slice and the focused runtime smoke covering make_shell_context, shell_context_processor, and open_instance_resource.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Single manual audit pass with repo-wide search and pruned-tree validation."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "internal_helper"
+      ],
+      "notes": "Scored as dead only because it is internal and no in-repo usage survived the pinned-commit audit."
+    },
+    {
+      "symbol_id": "src/flask/app.py::Flask.make_shell_context",
+      "path": "src/flask/app.py",
+      "kind": "method",
+      "name": "make_shell_context",
+      "start_line": 620,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/flask/cli.py",
+          "start_line": 1021,
+          "end_line": 1025,
+          "explanation": "flask.cli calls current_app.make_shell_context() before launching the shell.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/flask/app.py",
+          "start_line": 620,
+          "end_line": 630,
+          "explanation": "Focused runtime smoke called app.make_shell_context() and verified that registered shell context values were returned.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct internal call site plus focused runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "cli_path"
+      ]
+    },
+    {
+      "symbol_id": "src/flask/app.py::Flask.open_instance_resource",
+      "path": "src/flask/app.py",
+      "kind": "method",
+      "name": "open_instance_resource",
+      "start_line": 447,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "runtime_trace",
+          "path": "src/flask/app.py",
+          "start_line": 447,
+          "end_line": 466,
+          "explanation": "Focused runtime smoke wrote and reread a file through app.open_instance_resource(...) on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Kept only after direct runtime exercise against the pinned commit."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "runtime_exercised"
+      ]
+    },
+    {
+      "symbol_id": "src/flask/sansio/app.py::App.shell_context_processor",
+      "path": "src/flask/sansio/app.py",
+      "kind": "method",
+      "name": "shell_context_processor",
+      "start_line": 855,
+      "label": "alive_dynamic",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "decorator_registration",
+          "path": "src/flask/sansio/app.py",
+          "start_line": 855,
+          "end_line": 863,
+          "explanation": "This method is a decorator-style registration entrypoint that appends a processor to shell_context_processors.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/flask/app.py",
+          "start_line": 627,
+          "end_line": 629,
+          "explanation": "Focused runtime smoke registered a processor with @app.shell_context_processor and verified that make_shell_context() consumed it.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive_dynamic",
+          "date": "2026-04-09",
+          "notes": "Decorator registration path with explicit runtime confirmation."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "dynamic_registration"
+      ]
+    },
+    {
+      "symbol_id": "tests/conftest.py::_reset_os_environ",
+      "path": "tests/conftest.py",
+      "kind": "function",
+      "name": "_reset_os_environ",
+      "start_line": 37,
+      "label": "alive_dynamic",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "framework_entrypoint",
+          "path": "tests/conftest.py",
+          "start_line": 36,
+          "end_line": 42,
+          "explanation": "Pytest registers this fixture as autouse=True, so it runs automatically around tests without explicit call sites.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_instance_config.py",
+          "start_line": 8,
+          "end_line": 18,
+          "explanation": "The selected pytest slice executes under the autouse fixture, providing concrete dynamic usage on the pinned commit.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive_dynamic",
+          "date": "2026-04-09",
+          "notes": "Autouse pytest fixture; dynamic usage is explicit in framework semantics."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "pytest_autouse"
+      ]
+    },
+    {
+      "symbol_id": "tests/conftest.py::leak_detector",
+      "path": "tests/conftest.py",
+      "kind": "function",
+      "name": "leak_detector",
+      "start_line": 85,
+      "label": "alive_dynamic",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "framework_entrypoint",
+          "path": "tests/conftest.py",
+          "start_line": 84,
+          "end_line": 96,
+          "explanation": "Pytest registers this fixture as autouse=True, so it executes automatically after each test without an explicit call site in the test body.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_instance_config.py",
+          "start_line": 8,
+          "end_line": 18,
+          "explanation": "The selected pytest slice runs under leak_detector, which enforces post-test context cleanup on the pinned commit.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive_dynamic",
+          "date": "2026-04-09",
+          "notes": "Autouse pytest fixture with concrete selected tests."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "pytest_autouse"
+      ]
+    }
+  ]
+}

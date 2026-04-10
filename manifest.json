@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "dataset_id": "skylos-deadcode-seed",
+  "release_stage": "candidate",
+  "description": "Candidate dead-code benchmark dataset with six manually audited real-world Python cases: five mixed dead/alive cases and one curated zero-dead precision slice. Candidate quality: evidence-backed and manually labeled, with a stronger repo-disjoint public test split, but not yet dual-reviewed across all scored dead labels required for a benchmark-ready release.",
+  "task_tracks": [
+    "real_unused_symbol",
+    "zero_dead_precision"
+  ],
+  "splits": {
+    "dev": [
+      "requests",
+      "httpx",
+      "click",
+      "flask"
+    ],
+    "test": [
+      "tqdm",
+      "rich"
+    ],
+    "hidden": []
+  },
+  "cases": [
+    {
+      "id": "requests",
+      "path": "cases/requests.json",
+      "task_track": "real_unused_symbol",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to psf/requests commit ef439eb779c1eba7cbdeeeb302b11e1e061b4b7d. Evidence-backed mixed-symbol candidate case."
+    },
+    {
+      "id": "httpx",
+      "path": "cases/httpx.json",
+      "task_track": "zero_dead_precision",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to encode/httpx commit b5addb64f0161ff6bfe94c124ef76f6a1fba5254. Curated zero-dead precision slice with scored alive and alive_dynamic labels only."
+    },
+    {
+      "id": "tqdm",
+      "path": "cases/tqdm.json",
+      "task_track": "real_unused_symbol",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to tqdm/tqdm commit 75bdb6c379bcfc6c592b6342dc791a092b5d6ae0. Public test case with one validated dead label, curated alive labels, and one excluded public-API ambiguity."
+    },
+    {
+      "id": "click",
+      "path": "cases/click.json",
+      "task_track": "real_unused_symbol",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to pallets/click commit 04ef3a6f473deb2499721a8d11f92a7d2c0912f2. Conservative expansion case with one validated dead internal helper and directly exercised alive labels."
+    },
+    {
+      "id": "flask",
+      "path": "cases/flask.json",
+      "task_track": "real_unused_symbol",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to pallets/flask commit 2ac89889f4cc330eabd50f295dcef02828522c69. Conservative expansion case with one validated dead internal helper and explicit dynamic-fixture labeling."
+    },
+    {
+      "id": "rich",
+      "path": "cases/rich.json",
+      "task_track": "real_unused_symbol",
+      "language": "python",
+      "benchmark_status": "candidate",
+      "origin": "manual_labeling",
+      "notes": "Pinned to Textualize/rich commit fc41075a3206d2a5fd846c6f41c4d2becab814fa. Public test case with one validated dead internal constant and conservatively filtered candidate labels."
+    }
+  ]
+}

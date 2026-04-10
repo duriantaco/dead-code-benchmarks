@@ -1,0 +1,21 @@
+{
+  "predicted_dead": {
+    "requests": [
+      "src/requests/utils.py::parse_list_header",
+      "src/requests/api.py::get"
+    ],
+    "httpx": [],
+    "click": [
+      "src/click/_compat.py::_default_text_stdin"
+    ],
+    "flask": [
+      "src/flask/cli.py::_path_is_ancestor"
+    ],
+    "tqdm": [
+      "tqdm/contrib/__init__.py::builtin_iterable"
+    ],
+    "rich": [
+      "rich/_export_format.py::_SVG_FONT_FAMILY"
+    ]
+  }
+}

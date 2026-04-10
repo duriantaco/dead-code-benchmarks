@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "id": "requests",
+  "description": "Draft case for psf/requests. Replace placeholders and attach evidence before scoring.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "draft",
+  "source": {
+    "repo": "psf/requests",
+    "repo_url": "https://github.com/psf/requests",
+    "commit": "",
+    "license": "Apache-2.0",
+    "origin": "manual_labeling",
+    "origin_script": "",
+    "notes": "Commit SHA is required before benchmark release."
+  },
+  "labels": [
+    {
+      "symbol_id": "src/requests/utils.py::dict_to_sequence",
+      "path": "src/requests/utils.py",
+      "kind": "function",
+      "name": "dict_to_sequence",
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/utils.py",
+          "explanation": "Repo-wide search and manual inspection found no in-repo call sites.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "src/requests/utils.py",
+          "explanation": "Temporary removal did not break test or import smoke checks.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "reviewer_a",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Needs second reviewer before release."
+        }
+      ],
+      "tags": [
+        "public_repo",
+        "manual_gold"
+      ],
+      "notes": "If runtime deletion validation is infeasible, replace delete_and_test evidence with a runtime_validation_infeasible tag and explain why here."
+    }
+  ]
+}

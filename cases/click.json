@@ -1,0 +1,265 @@
+{
+  "version": 1,
+  "id": "click",
+  "description": "Manual dead-code benchmark candidate case for pallets/click on a pinned commit. This case keeps only one scored dead internal helper that survived a fresh pinned-commit audit and pairs it with directly exercised alive labels.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "pallets/click",
+    "repo_url": "https://github.com/pallets/click",
+    "commit": "04ef3a6f473deb2499721a8d11f92a7d2c0912f2",
+    "license": "BSD-3-Clause",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_curated_candidate_case",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. Candidate labels were filtered conservatively and only labels with direct evidence were kept."
+  },
+  "labels": [
+    {
+      "symbol_id": "src/click/_compat.py::_default_text_stdin",
+      "path": "src/click/_compat.py",
+      "kind": "variable",
+      "name": "_default_text_stdin",
+      "start_line": 607,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/click/_compat.py",
+          "start_line": 607,
+          "explanation": "Repo-wide search over src/ and tests/ found only the definition in _compat.py and no read, import, or call site on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_testing.py",
+          "start_line": 30,
+          "end_line": 45,
+          "explanation": "Removing this cached stream helper from a disposable copy preserved the selected pytest slice and the focused runtime smoke covering CliRunner, echo_stdin, version_option, and ClickException.show.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Single manual audit pass with repo-wide search and pruned-tree validation."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "internal_helper"
+      ],
+      "notes": "Scored as dead only because it is internal, unexported, and no in-repo use survived the pinned-commit audit."
+    },
+    {
+      "symbol_id": "src/click/testing.py::CliRunner",
+      "path": "src/click/testing.py",
+      "kind": "class",
+      "name": "CliRunner",
+      "start_line": 226,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_testing.py",
+          "start_line": 24,
+          "end_line": 27,
+          "explanation": "The test suite instantiates CliRunner() and uses it to invoke a Click command on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/click/testing.py",
+          "start_line": 430,
+          "end_line": 445,
+          "explanation": "Focused runtime smoke exercised CliRunner.invoke(...) successfully on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage plus focused runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "test_exercised"
+      ]
+    },
+    {
+      "symbol_id": "src/click/testing.py::CliRunner.invoke",
+      "path": "src/click/testing.py",
+      "kind": "method",
+      "name": "invoke",
+      "start_line": 430,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_testing.py",
+          "start_line": 42,
+          "end_line": 45,
+          "explanation": "test_echo_stdin_stream directly calls runner.invoke(...) on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/click/testing.py",
+          "start_line": 430,
+          "end_line": 445,
+          "explanation": "Focused runtime smoke exercised the invoke path with both a version command and an echo_stdin command.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct calls in tests and runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "method_live"
+      ]
+    },
+    {
+      "symbol_id": "src/click/testing.py::EchoingStdin",
+      "path": "src/click/testing.py",
+      "kind": "class",
+      "name": "EchoingStdin",
+      "start_line": 25,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/click/testing.py",
+          "start_line": 323,
+          "end_line": 326,
+          "explanation": "CliRunner.isolation wraps stdin in EchoingStdin when echo_stdin=True.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_testing.py",
+          "start_line": 42,
+          "end_line": 45,
+          "explanation": "test_echo_stdin_stream exercises the echo_stdin path that instantiates EchoingStdin.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Internal call site and test-backed exercise of the echo_stdin path."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "internal_call_site"
+      ]
+    },
+    {
+      "symbol_id": "src/click/exceptions.py::ClickException.show",
+      "path": "src/click/exceptions.py",
+      "kind": "method",
+      "name": "show",
+      "start_line": 45,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/click/core.py",
+          "start_line": 1420,
+          "end_line": 1424,
+          "explanation": "Command.main catches ClickException and directly calls e.show().",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_testing.py",
+          "start_line": 225,
+          "end_line": 242,
+          "explanation": "test_with_color_errors raises a ClickException subclass through CliRunner, exercising the show() output path.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct internal call site plus explicit error-path test coverage."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "error_path"
+      ]
+    },
+    {
+      "symbol_id": "src/click/decorators.py::version_option",
+      "path": "src/click/decorators.py",
+      "kind": "function",
+      "name": "version_option",
+      "start_line": 421,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "package_export",
+          "path": "src/click/__init__.py",
+          "start_line": 27,
+          "end_line": 27,
+          "explanation": "click.__init__ re-exports version_option as part of the package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/click/decorators.py",
+          "start_line": 421,
+          "end_line": 428,
+          "explanation": "Focused runtime smoke built a command with @click.version_option(\"1.2.3\") and exercised the --version path successfully.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Package export plus direct runtime exercise."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "public_api"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "id": "rich",
+  "description": "Manual dead-code benchmark candidate case for Textualize/rich on a pinned commit. This case keeps one dead internal constant and directly exercised alive symbols after conservative filtering on the pinned commit.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "Textualize/rich",
+    "repo_url": "https://github.com/Textualize/rich",
+    "commit": "fc41075a3206d2a5fd846c6f41c4d2becab814fa",
+    "license": "MIT",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_curated_candidate_case",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. Stale or live alternative candidates were dropped during the manual audit."
+  },
+  "labels": [
+    {
+      "symbol_id": "rich/_export_format.py::_SVG_FONT_FAMILY",
+      "path": "rich/_export_format.py",
+      "kind": "variable",
+      "name": "_SVG_FONT_FAMILY",
+      "start_line": 75,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "rich/_export_format.py",
+          "start_line": 75,
+          "end_line": 75,
+          "explanation": "Repo-wide search over rich/ and tests/ found only the definition and no reads, imports, or references on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_console.py",
+          "start_line": 534,
+          "end_line": 566,
+          "explanation": "Removing this constant from a disposable copy preserved the selected pytest slice and the focused runtime smoke covering Console.export_svg, Console.save_svg, Prompt, and RichHandler.emit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Single manual audit pass with repo-wide search and pruned-tree validation."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "internal_constant"
+      ],
+      "notes": "Scored as dead only after rejecting stale or live alternative candidates on the pinned commit."
+    },
+    {
+      "symbol_id": "rich/console.py::Console",
+      "path": "rich/console.py",
+      "kind": "class",
+      "name": "Console",
+      "start_line": 587,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_console.py",
+          "start_line": 534,
+          "end_line": 542,
+          "explanation": "test_export_svg instantiates Console(record=True, width=100) directly on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "rich/console.py",
+          "start_line": 587,
+          "end_line": 594,
+          "explanation": "Focused runtime smoke instantiated Console objects for SVG export, file save, logging, and prompt flows.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test construction and runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "test_exercised"
+      ]
+    },
+    {
+      "symbol_id": "rich/console.py::Console.export_svg",
+      "path": "rich/console.py",
+      "kind": "method",
+      "name": "export_svg",
+      "start_line": 2329,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_console.py",
+          "start_line": 534,
+          "end_line": 542,
+          "explanation": "test_export_svg directly calls console.export_svg() and checks the exact SVG output.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "rich/console.py",
+          "start_line": 2329,
+          "end_line": 2344,
+          "explanation": "Focused runtime smoke exported recorded console output to SVG successfully on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test call plus runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "method_live"
+      ]
+    },
+    {
+      "symbol_id": "rich/console.py::Console.save_svg",
+      "path": "rich/console.py",
+      "kind": "method",
+      "name": "save_svg",
+      "start_line": 2580,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_console.py",
+          "start_line": 557,
+          "end_line": 566,
+          "explanation": "test_save_svg directly calls console.save_svg(...) and verifies the written file contents.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "rich/console.py",
+          "start_line": 2580,
+          "end_line": 2612,
+          "explanation": "Focused runtime smoke saved an SVG to a temporary file successfully on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test call plus runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "method_live"
+      ]
+    },
+    {
+      "symbol_id": "rich/logging.py::RichHandler.emit",
+      "path": "rich/logging.py",
+      "kind": "method",
+      "name": "emit",
+      "start_line": 132,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_logging.py",
+          "start_line": 125,
+          "end_line": 145,
+          "explanation": "test_markup_and_highlight attaches RichHandler to a logger and emits a log record on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "rich/logging.py",
+          "start_line": 132,
+          "end_line": 150,
+          "explanation": "Focused runtime smoke logged through RichHandler and confirmed rendered output reached the console stream.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage plus focused runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "logging_path"
+      ]
+    },
+    {
+      "symbol_id": "rich/prompt.py::Prompt",
+      "path": "rich/prompt.py",
+      "kind": "class",
+      "name": "Prompt",
+      "start_line": 304,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_prompt.py",
+          "start_line": 7,
+          "end_line": 17,
+          "explanation": "test_prompt_str calls Prompt.ask(...) directly and checks the returned value.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "rich/prompt.py",
+          "start_line": 304,
+          "end_line": 315,
+          "explanation": "Focused runtime smoke used Prompt.ask(...) with an in-memory input stream and verified the selected answer.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage plus focused runtime smoke."
+        }
+      ],
+      "tags": [
+        "expanded_candidate",
+        "manual_gold",
+        "interactive_api"
+      ]
+    }
+  ]
+}

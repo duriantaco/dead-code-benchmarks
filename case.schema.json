@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skylos.dev/schemas/dead_code_benchmarks/case.schema.json",
+  "title": "Dead Code Benchmark Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "description",
+    "task_track",
+    "language",
+    "benchmark_status",
+    "source",
+    "labels"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "task_track": {
+      "type": "string",
+      "enum": [
+        "real_unused_symbol",
+        "dynamic_alive_trap",
+        "unreachable_control_flow",
+        "zero_dead_precision",
+        "synthetic_stress"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "python",
+        "typescript",
+        "go",
+        "polyglot"
+      ]
+    },
+    "benchmark_status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "candidate",
+        "benchmark_ready"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "repo_url",
+        "commit",
+        "license",
+        "origin"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repo_url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin": {
+          "type": "string",
+          "minLength": 1
+        },
+        "origin_script": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "symbol_id",
+          "path",
+          "kind",
+          "label",
+          "scored",
+          "verification_status",
+          "evidence",
+          "reviews"
+        ],
+        "properties": {
+          "symbol_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "symbol",
+              "function",
+              "method",
+              "class",
+              "variable",
+              "import",
+              "file",
+              "module",
+              "branch",
+              "block",
+              "statement"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "start_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "end_line": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "label": {
+            "type": "string",
+            "enum": [
+              "dead",
+              "alive",
+              "alive_dynamic",
+              "uncertain_external",
+              "ignore_generated"
+            ]
+          },
+          "scored": {
+            "type": "boolean"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "draft_import",
+              "single_review",
+              "dual_review",
+              "adjudicated"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "path",
+                "explanation",
+                "provenance"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "call_site",
+                    "import_site",
+                    "test_usage",
+                    "decorator_registration",
+                    "registry_entry",
+                    "framework_entrypoint",
+                    "config_wiring",
+                    "cli_entrypoint",
+                    "package_export",
+                    "runtime_trace",
+                    "delete_and_test",
+                    "search_audit",
+                    "generated_file"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "start_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "end_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "explanation": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "provenance": {
+                  "type": "string",
+                  "enum": [
+                    "manual_review",
+                    "tool_output",
+                    "runtime_validation"
+                  ]
+                }
+              }
+            }
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "reviewer",
+                "decision",
+                "date"
+              ],
+              "properties": {
+                "reviewer": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "decision": {
+                  "type": "string",
+                  "enum": [
+                    "dead",
+                    "alive",
+                    "alive_dynamic",
+                    "uncertain_external",
+                    "ignore_generated"
+                  ]
+                },
+                "date": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "notes": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "scored": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                },
+                "reviews": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "dead"
+                },
+                "scored": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "search_audit"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "uncertain_external"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scored": {
+                  "const": false
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "label": {
+                  "const": "ignore_generated"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "scored": {
+                  "const": false
+                },
+                "evidence": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "generated_file"
+                      }
+                    },
+                    "required": [
+                      "type"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "verification_status": {
+                  "enum": [
+                    "dual_review",
+                    "adjudicated"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "reviews": {
+                  "minItems": 2
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "benchmark_status": {
+            "const": "benchmark_ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "labels": {
+            "items": {
+              "properties": {
+                "verification_status": {
+                  "enum": [
+                    "dual_review",
+                    "adjudicated"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

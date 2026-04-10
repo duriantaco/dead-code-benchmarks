@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "id": "requests",
+  "description": "Manual dead-code benchmark candidate case for psf/requests on a pinned commit. This case intentionally scores only labels with concrete in-repo evidence or concrete no-usage evidence on the frozen subject.",
+  "task_track": "real_unused_symbol",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "psf/requests",
+    "repo_url": "https://github.com/psf/requests",
+    "commit": "ef439eb779c1eba7cbdeeeb302b11e1e061b4b7d",
+    "license": "Apache-2.0",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_curated_candidate_case",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. The scored set was manually curated and kept only where direct evidence supported the label on this commit."
+  },
+  "labels": [
+    {
+      "symbol_id": "tests/compat.py::u",
+      "path": "tests/compat.py",
+      "kind": "function",
+      "name": "u",
+      "start_line": 14,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "tests/compat.py",
+          "start_line": 14,
+          "explanation": "Repo-wide search on src/tests/docs found only the definition in tests/compat.py and no import or call site on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "Removing this symbol together with the other scored-dead labels in a disposable copy did not change the selected smoke suite outcome: 6 passed in both the original and pruned trees.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Single manual audit pass with repo-wide search and pruned-tree validation."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "deprecated_helper"
+      ],
+      "notes": "Kept in the scored set because no internal use survived the pinned-commit audit."
+    },
+    {
+      "symbol_id": "src/requests/cookies.py::_find",
+      "path": "src/requests/cookies.py",
+      "kind": "method",
+      "name": "_find",
+      "start_line": 366,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/cookies.py",
+          "start_line": 366,
+          "end_line": 384,
+          "explanation": "Repo-wide search found only the definition and explanatory docstring text; all in-repo cookie lookups use _find_no_duplicates instead.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "The pruned-tree smoke suite and focused runtime smoke script both passed after this method was removed from a disposable copy.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "No internal reads or calls found on the pinned commit."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "method_dead"
+      ],
+      "notes": "This label was retained from the old benchmark only after re-checking the pinned commit."
+    },
+    {
+      "symbol_id": "src/requests/utils.py::dict_to_sequence",
+      "path": "src/requests/utils.py",
+      "kind": "function",
+      "name": "dict_to_sequence",
+      "start_line": 126,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/utils.py",
+          "start_line": 126,
+          "explanation": "Repo-wide search found only the definition; no call sites, imports, or tests reference the symbol on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "Deleting this helper in the pruned tree preserved both the selected pytest smoke slice and the focused runtime smoke checks.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "No in-repo usage found."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "utility_dead"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/utils.py::from_key_val_list",
+      "path": "src/requests/utils.py",
+      "kind": "function",
+      "name": "from_key_val_list",
+      "start_line": 308,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/utils.py",
+          "start_line": 308,
+          "explanation": "Repo-wide search found the definition and self-doc examples only; no executable call site in src/tests/docs on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "Pruned-tree validation passed after this function was removed alongside the rest of the scored-dead set.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Search showed only docstring self-reference."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "utility_dead"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/utils.py::parse_list_header",
+      "path": "src/requests/utils.py",
+      "kind": "function",
+      "name": "parse_list_header",
+      "start_line": 365,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/utils.py",
+          "start_line": 365,
+          "explanation": "Repo-wide search found the definition and docstring example only; there were no call sites or imports on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "The selected pytest smoke slice and focused runtime smoke script still passed after removal in the pruned tree.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "Pinned-commit audit found no live in-repo use."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "utility_dead"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/adapters.py::DEFAULT_POOL_TIMEOUT",
+      "path": "src/requests/adapters.py",
+      "kind": "variable",
+      "name": "DEFAULT_POOL_TIMEOUT",
+      "start_line": 74,
+      "label": "dead",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/adapters.py",
+          "start_line": 74,
+          "explanation": "Repo-wide search found only the definition and no reads, writes, or imports elsewhere in the pinned subject.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "delete_and_test",
+          "path": "tests/test_requests.py",
+          "explanation": "The selected smoke tests and focused runtime smoke script passed unchanged after the constant was deleted in the pruned tree.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "dead",
+          "date": "2026-04-09",
+          "notes": "No internal reference survived search on the pinned commit."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "manual_gold",
+        "constant_dead"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/api.py::request",
+      "path": "src/requests/api.py",
+      "kind": "function",
+      "name": "request",
+      "start_line": 14,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_requests.py",
+          "start_line": 1125,
+          "end_line": 1129,
+          "explanation": "The test suite directly calls requests.request(...).",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/api.py",
+          "start_line": 58,
+          "end_line": 59,
+          "explanation": "Focused runtime smoke validation patched Session.request and confirmed requests.request(...) dispatches through api.request on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime dispatch confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/api.py::get",
+      "path": "src/requests/api.py",
+      "kind": "function",
+      "name": "get",
+      "start_line": 62,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_requests.py",
+          "start_line": 113,
+          "explanation": "The parameterized invalid URL test calls requests.get(url) directly.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/api.py",
+          "start_line": 73,
+          "explanation": "Focused runtime smoke validation confirmed requests.get(...) flows through api.request and Session.request.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct in-repo test usage confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/sessions.py::Session",
+      "path": "src/requests/sessions.py",
+      "kind": "class",
+      "name": "Session",
+      "start_line": 356,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/requests/api.py",
+          "start_line": 58,
+          "end_line": 59,
+          "explanation": "api.request instantiates Session as part of the main request path.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/sessions.py",
+          "start_line": 356,
+          "explanation": "Focused runtime smoke validation confirmed requests.session() returns an instance of requests.sessions.Session.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Internal construction and runtime instantiation confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "class_alive"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/sessions.py::session",
+      "path": "src/requests/sessions.py",
+      "kind": "function",
+      "name": "session",
+      "start_line": 821,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_requests.py",
+          "start_line": 263,
+          "end_line": 266,
+          "explanation": "The redirect test constructs a session through requests.session() and uses it immediately.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/sessions.py",
+          "start_line": 833,
+          "explanation": "Focused runtime smoke validation confirmed requests.session() returns a Session instance on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "factory_alive"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/models.py::Request",
+      "path": "src/requests/models.py",
+      "kind": "class",
+      "name": "Request",
+      "start_line": 232,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_requests.py",
+          "start_line": 116,
+          "end_line": 120,
+          "explanation": "The basic request-building test instantiates requests.Request() and prepares it.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_adapters.py",
+          "start_line": 7,
+          "explanation": "The adapter test prepares a requests.Request(...) before passing it to HTTPAdapter.request_url.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Multiple direct test instantiations on the pinned commit."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "class_alive"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/cookies.py::RequestsCookieJar",
+      "path": "src/requests/cookies.py",
+      "kind": "class",
+      "name": "RequestsCookieJar",
+      "start_line": 176,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_requests.py",
+          "start_line": 1279,
+          "end_line": 1280,
+          "explanation": "Cookie tests instantiate requests.cookies.RequestsCookieJar() directly.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/cookies.py",
+          "start_line": 176,
+          "explanation": "Focused runtime smoke validation instantiated RequestsCookieJar, set a cookie, and converted it to a dict successfully.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test construction and runtime smoke confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "cookie_jar"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/utils.py::check_header_validity",
+      "path": "src/requests/utils.py",
+      "kind": "function",
+      "name": "check_header_validity",
+      "start_line": 1021,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/requests/models.py",
+          "start_line": 490,
+          "end_line": 492,
+          "explanation": "Request.prepare_headers calls check_header_validity for each header pair.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/utils.py",
+          "start_line": 1021,
+          "explanation": "Focused runtime smoke validation called requests.utils.check_header_validity(('X-Test', 'value')) without error.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Internal call site and runtime exercise confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "internal_call_chain"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/adapters.py::HTTPAdapter",
+      "path": "src/requests/adapters.py",
+      "kind": "class",
+      "name": "HTTPAdapter",
+      "start_line": 144,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_adapters.py",
+          "start_line": 6,
+          "end_line": 8,
+          "explanation": "The adapter test instantiates HTTPAdapter and uses request_url on a prepared Request.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/adapters.py",
+          "start_line": 243,
+          "end_line": 267,
+          "explanation": "Focused runtime smoke validation instantiated HTTPAdapter and exercised request_url and proxy_manager_for on the pinned commit.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test construction and runtime exercise confirmed."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "adapter"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/adapters.py::SOCKSProxyManager",
+      "path": "src/requests/adapters.py",
+      "kind": "function",
+      "name": "SOCKSProxyManager",
+      "start_line": 63,
+      "label": "alive_dynamic",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "src/requests/adapters.py",
+          "start_line": 257,
+          "end_line": 265,
+          "explanation": "HTTPAdapter.proxy_manager_for dispatches to SOCKSProxyManager for socks proxies.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "src/requests/adapters.py",
+          "start_line": 63,
+          "explanation": "Focused runtime smoke validation exercised proxy_manager_for('socks5://user:pass@example.com:1080'); on this environment the fallback raised InvalidSchema as expected, proving the conditional path is live.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive_dynamic",
+          "date": "2026-04-09",
+          "notes": "Conditional fallback path exercised on the pinned commit."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "hard_negative",
+        "conditional_import",
+        "dynamic_path"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "src/requests/cookies.py::get_dict",
+      "path": "src/requests/cookies.py",
+      "kind": "method",
+      "name": "get_dict",
+      "start_line": 306,
+      "label": "uncertain_external",
+      "scored": false,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/cookies.py",
+          "start_line": 306,
+          "explanation": "Repo-wide search found only the definition and no in-repo call site on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "src/requests/cookies.py",
+          "start_line": 176,
+          "explanation": "The method belongs to a public compatibility class intended for external client code, so lack of in-repo use is not enough to score it as dead.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "uncertain_external",
+          "date": "2026-04-09",
+          "notes": "Excluded from scoring because only external consumption appears plausible."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "excluded",
+        "public_api"
+      ],
+      "notes": "This label replaces an older ACTUALLY_USED-style assumption with an explicit exclusion policy."
+    },
+    {
+      "symbol_id": "src/requests/_internal_utils.py::HEADER_VALIDATORS",
+      "path": "src/requests/_internal_utils.py",
+      "kind": "variable",
+      "name": "HEADER_VALIDATORS",
+      "start_line": 20,
+      "label": "uncertain_external",
+      "scored": false,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "search_audit",
+          "path": "src/requests/_internal_utils.py",
+          "start_line": 20,
+          "explanation": "Repo-wide search found the definition and a backwards-compat import into requests.utils, but no concrete in-repo read on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "src/requests/utils.py",
+          "start_line": 27,
+          "end_line": 33,
+          "explanation": "requests.utils imports HEADER_VALIDATORS into a public module namespace alongside other backwards-compat exports, so it is excluded from scored dead labels.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "uncertain_external",
+          "date": "2026-04-09",
+          "notes": "Excluded because external compatibility use is plausible and internal evidence is weak."
+        }
+      ],
+      "tags": [
+        "candidate_case",
+        "excluded",
+        "backwards_compatibility"
+      ],
+      "notes": ""
+    }
+  ]
+}

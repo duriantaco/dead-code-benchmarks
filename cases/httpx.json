@@ -1,0 +1,430 @@
+{
+  "version": 1,
+  "id": "httpx",
+  "description": "Manual zero-dead precision slice for encode/httpx on a pinned commit. This case scores only curated alive and alive_dynamic symbols and intentionally does not claim that the entire repository is free of dead code.",
+  "task_track": "zero_dead_precision",
+  "language": "python",
+  "benchmark_status": "candidate",
+  "source": {
+    "repo": "encode/httpx",
+    "repo_url": "https://github.com/encode/httpx",
+    "commit": "b5addb64f0161ff6bfe94c124ef76f6a1fba5254",
+    "license": "BSD-3-Clause",
+    "origin": "manual_labeling",
+    "origin_script": "manual_audit_zero_dead_precision_slice",
+    "notes": "Audited on 2026-04-09 from a shallow clone of the pinned commit. This zero-dead precision slice was manually curated from direct inspection and keeps only labels with strong positive liveness evidence."
+  },
+  "labels": [
+    {
+      "symbol_id": "httpx/_api.py::request",
+      "path": "httpx/_api.py",
+      "kind": "function",
+      "name": "request",
+      "start_line": 39,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "httpx/_api.py",
+          "start_line": 195,
+          "end_line": 207,
+          "explanation": "The top-level get() helper delegates directly to request() on the pinned commit, so request() is an in-repo live dependency even before considering public-package use.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 79,
+          "end_line": 79,
+          "explanation": "request is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_api.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 executed httpx.request('POST', ...) against the pinned tree with trust_env=False and received the expected 200 JSON response.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Manual audit confirmed live delegation and successful runtime execution."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": "Kept in the precision slice to catch false positives on an obviously live public entrypoint."
+    },
+    {
+      "symbol_id": "httpx/_api.py::get",
+      "path": "httpx/_api.py",
+      "kind": "function",
+      "name": "get",
+      "start_line": 174,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/test_api.py",
+          "start_line": 8,
+          "end_line": 13,
+          "explanation": "The pinned test suite directly calls httpx.get(server.url) and asserts on the returned response.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 54,
+          "end_line": 54,
+          "explanation": "get is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_api.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 executed httpx.get(...) against the pinned tree with trust_env=False and received the expected 200 JSON response.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct test usage and runtime smoke both confirm liveness."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "httpx/_client.py::Client",
+      "path": "httpx/_client.py",
+      "kind": "class",
+      "name": "Client",
+      "start_line": 594,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/client/test_client.py",
+          "start_line": 16,
+          "end_line": 30,
+          "explanation": "The pinned test suite instantiates httpx.Client(), performs a request, and asserts on the resulting response fields.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 42,
+          "end_line": 42,
+          "explanation": "Client is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_client.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 instantiated httpx.Client(trust_env=False) against the pinned tree and completed a successful GET request.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Public class with direct test coverage and runtime confirmation."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "httpx/_models.py::Request",
+      "path": "httpx/_models.py",
+      "kind": "class",
+      "name": "Request",
+      "start_line": 382,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/models/test_requests.py",
+          "start_line": 9,
+          "end_line": 16,
+          "explanation": "The pinned test suite constructs httpx.Request instances directly and asserts on their representation and headers.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 80,
+          "end_line": 80,
+          "explanation": "Request is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_models.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 instantiated httpx.Request('GET', url) on the pinned tree and validated that the Request preserved the constructed URL.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct constructor coverage in tests and runtime smoke."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "httpx/_models.py::Response",
+      "path": "httpx/_models.py",
+      "kind": "class",
+      "name": "Response",
+      "start_line": 515,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/models/test_responses.py",
+          "start_line": 31,
+          "end_line": 44,
+          "explanation": "The pinned test suite constructs httpx.Response instances directly and asserts on status, text, and the attached request.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 83,
+          "end_line": 83,
+          "explanation": "Response is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_models.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 instantiated httpx.Response(..., request=request) on the pinned tree and validated both response.json() and response.request.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Direct constructor coverage and runtime confirmation."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "httpx/_urls.py::URL",
+      "path": "httpx/_urls.py",
+      "kind": "class",
+      "name": "URL",
+      "start_line": 15,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "test_usage",
+          "path": "tests/models/test_url.py",
+          "start_line": 8,
+          "end_line": 21,
+          "explanation": "The pinned test suite constructs httpx.URL instances directly and asserts on their scheme, host, path, query, string form, and repr.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "package_export",
+          "path": "httpx/__init__.py",
+          "start_line": 95,
+          "end_line": 95,
+          "explanation": "URL is exported from the public httpx package surface.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_urls.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 instantiated httpx.URL(...) on the pinned tree and validated the parsed path and query fields.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Public class with dense test coverage and runtime confirmation."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "public_api"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "httpx/_models.py::Cookies._CookieCompatRequest",
+      "path": "httpx/_models.py",
+      "kind": "class",
+      "name": "_CookieCompatRequest",
+      "start_line": 1243,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "httpx/_models.py",
+          "start_line": 1106,
+          "end_line": 1115,
+          "explanation": "Cookies.extract_cookies() and Cookies.set_cookie_header() both instantiate _CookieCompatRequest on the pinned commit.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_models.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 executed Cookies.set_cookie_header(request) and Cookies.extract_cookies(response), which exercised the _CookieCompatRequest wrapper path on the pinned tree.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Private hard-negative: appears dead to shallow scans but is instantiated by cookie helpers."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "private_hard_negative"
+      ],
+      "notes": "Included specifically because private nested compatibility wrappers are common false-positive targets."
+    },
+    {
+      "symbol_id": "httpx/_models.py::Cookies._CookieCompatResponse",
+      "path": "httpx/_models.py",
+      "kind": "class",
+      "name": "_CookieCompatResponse",
+      "start_line": 1261,
+      "label": "alive",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "call_site",
+          "path": "httpx/_models.py",
+          "start_line": 1105,
+          "end_line": 1108,
+          "explanation": "Cookies.extract_cookies() instantiates _CookieCompatResponse on the pinned commit before delegating into CookieJar.extract_cookies().",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "runtime_trace",
+          "path": "httpx/_models.py",
+          "explanation": "The local loopback smoke script on 2026-04-09 executed Cookies.extract_cookies(response), which exercised the _CookieCompatResponse wrapper path and loaded the session cookie on the pinned tree.",
+          "provenance": "runtime_validation"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive",
+          "date": "2026-04-09",
+          "notes": "Private hard-negative with explicit internal construction path."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "private_hard_negative"
+      ],
+      "notes": ""
+    },
+    {
+      "symbol_id": "tests/conftest.py::clean_environ",
+      "path": "tests/conftest.py",
+      "kind": "function",
+      "name": "clean_environ",
+      "start_line": 35,
+      "label": "alive_dynamic",
+      "scored": true,
+      "verification_status": "single_review",
+      "evidence": [
+        {
+          "type": "framework_entrypoint",
+          "path": "tests/conftest.py",
+          "start_line": 34,
+          "end_line": 48,
+          "explanation": "clean_environ is registered as a top-level pytest fixture with autouse=True, so pytest injects it automatically into every function-scoped test once the pinned suite is collected.",
+          "provenance": "manual_review"
+        },
+        {
+          "type": "test_usage",
+          "path": "tests/test_api.py",
+          "start_line": 8,
+          "end_line": 13,
+          "explanation": "This function-scoped test is one concrete example of a test that will receive the autouse clean_environ fixture through pytest's conftest discovery and injection rules.",
+          "provenance": "manual_review"
+        }
+      ],
+      "reviews": [
+        {
+          "reviewer": "codex",
+          "decision": "alive_dynamic",
+          "date": "2026-04-09",
+          "notes": "Dynamic framework usage via pytest fixture registration, not via direct call sites."
+        }
+      ],
+      "tags": [
+        "precision_guard",
+        "manual_gold",
+        "pytest_fixture",
+        "dynamic_usage"
+      ],
+      "notes": "Scored as alive_dynamic because the usage is framework-driven rather than explicit direct calls."
+    }
+  ]
+}

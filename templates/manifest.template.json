@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "dataset_id": "skylos-deadcode-v1",
+  "release_stage": "draft",
+  "description": "Draft dead-code benchmark manifest. Candidate and benchmark-ready manifests should assign every case to exactly one split and keep each case backed by a manual review log.",
+  "task_tracks": [
+    "real_unused_symbol",
+    "dynamic_alive_trap",
+    "unreachable_control_flow",
+    "zero_dead_precision",
+    "synthetic_stress"
+  ],
+  "splits": {
+    "dev": [],
+    "test": [],
+    "hidden": []
+  },
+  "cases": []
+}
